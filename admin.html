@@ -1,0 +1,37 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Admin — Give and Take Bazaar Listing</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0f19;color:#eef2ff}.wrap{max-width:860px;margin:auto;padding:28px 18px 60px}.card{background:#fff;color:#111827;border-radius:24px;padding:26px;margin-top:18px}.muted{color:#64748b;line-height:1.6}.tabs{display:flex;gap:10px;margin:16px 0}.tab{border:2px solid #e2e8f0;background:#fff;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}.tab.active{background:#111827;color:#fff}.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form input,.form textarea{width:100%;padding:14px;border:1.5px solid #cbd5e1;border-radius:13px;font:inherit}.full{grid-column:1/-1}.btn{border:0;cursor:pointer;border-radius:999px;padding:14px 22px;font-weight:900;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;width:100%}pre{background:#0f172a;color:#a5f3fc;padding:18px;border-radius:16px;overflow:auto;white-space:pre-wrap}#prev{max-width:220px;border-radius:16px;display:none}.warn{background:#fef3c7;color:#92400e;border-radius:14px;padding:14px;line-height:1.6}@media(max-width:700px){.form{grid-template-columns:1fr}}</style></head>
+<body><div class="wrap"><h1>🔒 Admin Listing Panel</h1>
+<p>Ye page customer website se linked nahi hai aur search engines ke liye noindex hai. Yahan listing banao, generated code copy karke <b>index.html</b> ke products/books list me lagao, phir GitHub par push karo.</p>
+<div class="warn"><b>Sachhi baat:</b> Static GitHub Pages par ye asal password-protected backend nahi hai — jo link jaanta hai wo page khol sakta hai, lekin wo site par kuch publish nahi kar sakta. Publish sirf GitHub access wale ke push se hoga. Asli login/backend ke liye baad me CMS/server lagega.</div>
+<div class="card"><h2>Direct photo upload karke listing banao</h2><p class="muted">Product ho ya ebook — photo/cover, problem-solution aur affiliate link bharo.</p>
+<div class="tabs"><button class="tab active" id="tabP" onclick="setTab('product')">Product Listing</button><button class="tab" id="tabE" onclick="setTab('ebook')">Ebook Listing</button></div>
+<div class="form">
+<div class="full"><label><b>Photo / Ebook Cover</b></label><input type="file" id="photo" accept="image/*"><img id="prev" alt="preview"></div>
+<input id="pname" placeholder="Product / Ebook ka naam *"><input id="pprice" type="number" min="1" placeholder="Price ₹ *">
+<input id="pmrp" type="number" min="0" placeholder="MRP ₹ (optional)"><input id="plink" placeholder="Affiliate / Buy link *">
+<input id="pcat" placeholder="Category (jaise Kitchen)"><input id="phook" placeholder="Hook line">
+<input class="full" id="pproblem" placeholder="Problem kya solve karta hai? *">
+<textarea class="full" id="psolution" rows="3" placeholder="Solution / Ebook me kya milega? *"></textarea>
+<div class="full" id="ebookFields" style="display:none"><div class="form"><input id="pauthor" placeholder="Author ka naam"><input id="ppages" type="number" placeholder="Pages"><textarea class="full" id="ppreview" rows="4" placeholder="Ebook preview text"></textarea></div></div>
+<button class="btn full" onclick="makeCode()">Listing Code Banao →</button>
+</div>
+<h3>Generated code (copy karke index.html me lagao)</h3><pre id="out">Abhi kuch nahi bana.</pre>
+<button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('out').textContent);alert('Copy ho gaya')">Code Copy Karo</button>
+</div></div>
+<script>
+let listingType='product',photoData='';
+function setTab(t){listingType=t;tabP.classList.toggle('active',t==='product');tabE.classList.toggle('active',t==='ebook');ebookFields.style.display=t==='ebook'?'block':'none'}
+photo.onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{photoData=r.result;prev.src=photoData;prev.style.display='block'};r.readAsDataURL(f)};
+function makeCode(){
+ let name=pname.value.trim(),price=+pprice.value,link=plink.value.trim(),prob=pproblem.value.trim(),sol=psolution.value.trim();
+ if(!name||!price||!link||!prob||!sol){alert('Naam, price, link, problem, solution zaroor bharo');return}
+ if(!/^https?:\/\//i.test(link)){alert('Link https:// se shuru karo');return}
+ let id='u'+Date.now(),obj;
+ if(listingType==='ebook')obj={id,title:name,author:pauthor.value||'Unknown Author',cat:pcat.value||'Ebook',hook:phook.value||prob,problem:prob,solution:sol,price,mrp:+pmrp.value||price,pages:+ppages.value||0,rating:5,color:'linear-gradient(160deg,#334155,#0f172a)',preview:ppreview.value||sol,link,img:photoData};
+ else obj={id,name,cat:pcat.value||'General',icon:'scrub',bg:'linear-gradient(135deg,#334155,#0f172a)',hook:phook.value||prob,problem:prob,solution:sol,price,mrp:+pmrp.value||price,rating:5,reviews:0,link,img:photoData};
+ out.textContent=JSON.stringify(obj,null,2)+',';
+ try{let s=JSON.parse(localStorage.getItem('gtb_admin_listings')||'[]');s.unshift(obj);localStorage.setItem('gtb_admin_listings',JSON.stringify(s.slice(0,30)))}catch(e){}
+}
+</script></body></html>
