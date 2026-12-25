@@ -1,7 +1,25 @@
-# Give and Take Bazaar
+# 🛒 Give and Take Bazaar
 
 India ke liye problem-solving affiliate products + ebooks website.
-Concept: **Problem hai? Solution yahan hai.**
+Concept: **Problem hai? Solution yahan hai.** 🇮🇳
+
+🌐 **Live website:** https://ansari945758-debug.github.io/giveandtakebazaar/
+
+## 🎁 Customer ko kya milega? (What you get)
+
+- 🏪 **Dukaan & Business** — shopkeepers aur small businesses ke liye tools aur guides, taaki daily kaam fast ho aur selling easy ho
+- 🪪 **CSC & Aadhaar Centre** — CSC operators ke liye practical resources, customers ko better service dene ke liye
+- 🏠 **Ghar & Kitchen** — roz ke home problems ke useful products
+- 📚 **Ebooks & Guides** — learning aur business growth ke digital resources
+- 💡 **Problem-Solving Products** — real, everyday problems ke curated solutions, value ke hisaab se chune gaye
+
+## 🤝 Hamara promise
+
+- ✅ No fake prices
+- ✅ No fake discounts
+- ✅ Honest, practical solutions for real problems
+
+---
 
 ## Live / Deploy
 - GitHub Pages: Settings → Pages → Branch `main` / root
@@ -13,5 +31,5 @@ Concept: **Problem hai? Solution yahan hai.**
 - `robots.txt`, `sitemap.xml`, `llms.txt` — SEO/AEO
 
 ## Sachhi limits
-- Demo prices/links hain; ExtraPe/Amazon/Flipkart real affiliate links lagne par hi sale hogi. Koi sale guarantee nahi.
+- Demo prices/links hain; ExtraPe/Amazon/Flipkart real affiliate links lagne par hi sale hogi.
 - Static site hai; admin asal password backend nahi hai. Publish sirf GitHub push se hota hai.
