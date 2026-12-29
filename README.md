@@ -44,3 +44,12 @@ Support: ai10xbusiness@gmail.com
 
 
 
+
+
+## How to Use
+
+1. Open the free live website: https://ansari945758-debug.github.io/giveandtakebazaar/
+2. Pick your category — Dukaan & Business, CSC & Aadhaar Centre, Ghar & Kitchen, or Ebooks & Guides.
+3. Open a product or guide, read who it is for and what problem it solves, then follow its store link to buy.
+4. For AI10X Business digital systems, use Ballwool https://ballwool.com/shops/ROOMREWRITE or Gumroad https://ansariverse6.gumroad.com
+5. Support: ai10xbusiness@gmail.com
