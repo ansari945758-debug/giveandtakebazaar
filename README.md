@@ -33,3 +33,14 @@ Concept: **Problem hai? Solution yahan hai.** 🇮🇳
 ## Sachhi limits
 - Demo prices/links hain; ExtraPe/Amazon/Flipkart real affiliate links lagne par hi sale hogi.
 - Static site hai; admin asal password backend nahi hai. Publish sirf GitHub push se hota hai.
+
+## Get full products
+- Gumroad: https://ansariverse6.gumroad.com
+- Payhip: https://payhip.com/AI10XBUSINESS
+- Ballwool: https://ballwool.com/shops/ROOMREWRITE
+
+Support: ai10xbusiness@gmail.com
+
+
+
+
